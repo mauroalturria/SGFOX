@@ -1,12 +1,12 @@
 *       *********************************************************
 *       *                                                         
-*       * 11/11/2025         NUTRICIONMENU.MPR          07:45:19  
+*       * 18/11/2026         NUTRICIONMENU.MPR          12:16:45  
 *       *                                                         
 *       *********************************************************
 *       *                                                         
 *       * Author's Name                                           
 *       *                                                         
-*       * Copyright (C) 2025 Sanatorio Güemes                     
+*       * Copyright (C) 2026 Sanatorio Güemes                     
 *       * Address                                                 
 *       * City,     Zip                                           
 *       *                                                         
@@ -26,30 +26,30 @@
 SET SYSMENU TO
 SET SYSMENU AUTOMATIC
 
-DEFINE PAD _7bm0gmdb2 OF _MSYSMENU PROMPT "Salir" COLOR SCHEME 3 ;
+DEFINE PAD _7m00qb4pu OF _MSYSMENU PROMPT "Salir" COLOR SCHEME 3 ;
 	KEY ALT+S, ""
-DEFINE PAD _7bm0gmdb3 OF _MSYSMENU PROMPT "Tablas" COLOR SCHEME 3 ;
+DEFINE PAD _7m00qb4pv OF _MSYSMENU PROMPT "Tablas" COLOR SCHEME 3 ;
 	KEY ALT+T, ""
-DEFINE PAD _7bm0gmdbh OF _MSYSMENU PROMPT "Movimientos" COLOR SCHEME 3 ;
+DEFINE PAD _7m00qb4pw OF _MSYSMENU PROMPT "Movimientos" COLOR SCHEME 3 ;
 	KEY ALT+M, ""
-DEFINE PAD _7bm0gmdbi OF _MSYSMENU PROMPT "Planillas" COLOR SCHEME 3 ;
+DEFINE PAD _7m00qb4px OF _MSYSMENU PROMPT "Planillas" COLOR SCHEME 3 ;
 	KEY ALT+P, ""
-DEFINE PAD _7bm0gmdbj OF _MSYSMENU PROMPT "Cocina" COLOR SCHEME 3 ;
+DEFINE PAD _7m00qb4py OF _MSYSMENU PROMPT "Cocina" COLOR SCHEME 3 ;
 	KEY ALT+C, ""
-DEFINE PAD _7bm0gmdbk OF _MSYSMENU PROMPT "Usuarios" COLOR SCHEME 3 ;
+DEFINE PAD _7m00qb4pz OF _MSYSMENU PROMPT "Usuarios" COLOR SCHEME 3 ;
 	KEY ALT+U, ""
-ON PAD _7bm0gmdb2 OF _MSYSMENU ACTIVATE POPUP salir
-ON PAD _7bm0gmdb3 OF _MSYSMENU ACTIVATE POPUP tablas
-ON PAD _7bm0gmdbh OF _MSYSMENU ACTIVATE POPUP movimiento
-ON PAD _7bm0gmdbi OF _MSYSMENU ACTIVATE POPUP planillas
-ON PAD _7bm0gmdbj OF _MSYSMENU ACTIVATE POPUP cocina
-ON PAD _7bm0gmdbk OF _MSYSMENU ACTIVATE POPUP usuarios
+ON PAD _7m00qb4pu OF _MSYSMENU ACTIVATE POPUP salir
+ON PAD _7m00qb4pv OF _MSYSMENU ACTIVATE POPUP tablas
+ON PAD _7m00qb4pw OF _MSYSMENU ACTIVATE POPUP movimiento
+ON PAD _7m00qb4px OF _MSYSMENU ACTIVATE POPUP planillas
+ON PAD _7m00qb4py OF _MSYSMENU ACTIVATE POPUP cocina
+ON PAD _7m00qb4pz OF _MSYSMENU ACTIVATE POPUP usuarios
 
 DEFINE POPUP salir MARGIN RELATIVE SHADOW COLOR SCHEME 4
 DEFINE BAR 1 OF salir PROMPT "Cerrar aplicacion"
 DEFINE BAR 2 OF salir PROMPT "Acerca de.."
 ON SELECTION BAR 1 OF salir ;
-	DO _7bm0gmdbl ;
+	DO _7m00qb4q0 ;
 	IN LOCFILE("MNU\NUTRICIONMENU" ,"MPX;MPR|FXP;PRG" ,"WHERE is NUTRICIONMENU?")
 ON SELECTION BAR 2 OF salir do form frmacercade
 
@@ -106,14 +106,16 @@ DEFINE BAR 7 OF planillas PROMPT "Ingresos y Progresiones" ;
 	SKIP FOR type('mfrmnutri15') = 'U'
 DEFINE BAR 8 OF planillas PROMPT "Indicaciones de Pisos" ;
 	SKIP FOR type('mfrmnutri30') = 'U'
-DEFINE BAR 9 OF planillas PROMPT "\-"
-DEFINE BAR 10 OF planillas PROMPT "Totalización de Raciones" ;
+DEFINE BAR 9 OF planillas PROMPT "Planilla de Insumos x Paciente" ;
+	SKIP FOR type('mfrmnutri11') = 'U'
+DEFINE BAR 10 OF planillas PROMPT "\-"
+DEFINE BAR 11 OF planillas PROMPT "Totalización de Raciones" ;
 	SKIP FOR type('mfrmnutri16') = 'U'
-DEFINE BAR 11 OF planillas PROMPT "\-"
-DEFINE BAR 12 OF planillas PROMPT "Indicaciones x Paciente" ;
+DEFINE BAR 12 OF planillas PROMPT "\-"
+DEFINE BAR 13 OF planillas PROMPT "Indicaciones x Paciente" ;
 	SKIP FOR type('mfrmnutri26') = 'U'
-DEFINE BAR 13 OF planillas PROMPT "\-"
-DEFINE BAR 14 OF planillas PROMPT "Dietas Pacientes a Externar c/Aislam."
+DEFINE BAR 14 OF planillas PROMPT "\-"
+DEFINE BAR 15 OF planillas PROMPT "Dietas Pacientes a Externar c/Aislam."
 ON SELECTION BAR 1 OF planillas do form frmnutri09
 ON SELECTION BAR 2 OF planillas do form frmnutri15
 ON SELECTION BAR 4 OF planillas do form frmnutri11
@@ -121,9 +123,10 @@ ON SELECTION BAR 5 OF planillas do form frmnutri12
 ON SELECTION BAR 6 OF planillas do form frmnutri13
 ON SELECTION BAR 7 OF planillas do form frmnutri15
 ON SELECTION BAR 8 OF planillas do form frmnutri30
-ON SELECTION BAR 10 OF planillas do form frmnutri16
-ON SELECTION BAR 12 OF planillas do form frmnutri26
-ON SELECTION BAR 14 OF planillas do form frmnutri32ini
+ON SELECTION BAR 9 OF planillas do form frmnutri34
+ON SELECTION BAR 11 OF planillas do form frmnutri16
+ON SELECTION BAR 13 OF planillas do form frmnutri26
+ON SELECTION BAR 15 OF planillas do form frmnutri32ini
 
 DEFINE POPUP cocina MARGIN RELATIVE SHADOW COLOR SCHEME 4
 DEFINE BAR 1 OF cocina PROMPT "Desayunos"
@@ -151,14 +154,14 @@ DEFINE BAR 2 OF usuarios PROMPT "\<Usuario"
 DEFINE BAR 3 OF usuarios PROMPT "Mesa de Ayuda"
 ON SELECTION BAR 1 OF usuarios do form frmpass_amb
 ON SELECTION BAR 2 OF usuarios ;
-	DO _7bm0gmdbx ;
+	DO _7m00qb4q1 ;
 	IN LOCFILE("MNU\NUTRICIONMENU" ,"MPX;MPR|FXP;PRG" ,"WHERE is NUTRICIONMENU?")
 ON SELECTION BAR 3 OF usuarios Do form  frmreclamos03
 
 
 *       *********************************************************
 *       *                                                         
-*       * _7BM0GMDBL  ON SELECTION BAR 1 OF POPUP salir           
+*       * _7M00QB4Q0  ON SELECTION BAR 1 OF POPUP salir           
 *       *                                                         
 *       * Procedure Origin:                                       
 *       *                                                         
@@ -169,7 +172,7 @@ ON SELECTION BAR 3 OF usuarios Do form  frmreclamos03
 *       *                                                         
 *       *********************************************************
 *
-PROCEDURE _7bm0gmdbl
+PROCEDURE _7m00qb4q0
 do sp_desconexion with "Nutricion"
 do sp_logoff
 quit
@@ -178,18 +181,18 @@ quit
 
 *       *********************************************************
 *       *                                                         
-*       * _7BM0GMDBX  ON SELECTION BAR 2 OF POPUP usuarios        
+*       * _7M00QB4Q1  ON SELECTION BAR 2 OF POPUP usuarios        
 *       *                                                         
 *       * Procedure Origin:                                       
 *       *                                                         
-*       * From Menu:  NUTRICIONMENU.MPR,            Record:   59  
+*       * From Menu:  NUTRICIONMENU.MPR,            Record:   60  
 *       * Called By:  ON SELECTION BAR 2 OF POPUP usuarios        
 *       * Prompt:     Usuario                                     
 *       * Snippet:    2                                           
 *       *                                                         
 *       *********************************************************
 *
-PROCEDURE _7bm0gmdbx
+PROCEDURE _7m00qb4q1
 messagebox ("Usuario Logueado: "+ mwkusuario.idusuario + chr(13)+;
 	"Usuario Codigo: "+ transf(mwkusuario.codigovax )+ chr(13)+ ;
 	"Sector:  " + mwkusuario.sector+transf(reccount('mwkusuario')),64,"Información")

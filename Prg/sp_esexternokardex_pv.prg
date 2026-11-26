@@ -277,7 +277,7 @@ Else
 *   En caso de fallar, se sale de la iteración
 	For Each minsumo In oInsumos2
 
-		Wait Window "Consultando stock del artículo : " + minsumo+". Aguarde ..." Nowait
+		Wait Window "Consultando stock y origen de los Artículos. Aguarde ..." Nowait
 
 		TEXT To lcJson Textmerge Noshow Pretext 7
 {

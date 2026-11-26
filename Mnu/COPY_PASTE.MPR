@@ -1,6 +1,6 @@
 *       *********************************************************
 *       *                                                         
-*       * 14/10/2026          COPY_PASTE.MPR            18:51:45  
+*       * 12/11/2026          COPY_PASTE.MPR            12:24:13  
 *       *                                                         
 *       *********************************************************
 *       *                                                         
@@ -43,14 +43,14 @@ DEFINE BAR _med_copy OF menúcontex PROMPT "Copiar" ;
 DEFINE BAR _med_paste OF menúcontex PROMPT "Pegar" ;
 	KEY CTRL+V, "CTRL+V"
 ON SELECTION BAR 1 OF menúcontex ;
-	DO _7l114ff7b ;
+	DO _7lu0ql0zc ;
 	IN LOCFILE("MNU\COPY_PASTE" ,"MPX;MPR|FXP;PRG" ,"WHERE is COPY_PASTE?")
 
 ACTIVATE POPUP menúcontex
 
 *       *********************************************************
 *       *                                                         
-*       * _7L114FF7B  ON SELECTION BAR 1 OF POPUP menúcontex      
+*       * _7LU0QL0ZC  ON SELECTION BAR 1 OF POPUP menúcontex      
 *       *                                                         
 *       * Procedure Origin:                                       
 *       *                                                         
@@ -61,7 +61,7 @@ ACTIVATE POPUP menúcontex
 *       *                                                         
 *       *********************************************************
 *
-PROCEDURE _7l114ff7b
+PROCEDURE _7lu0ql0zc
 IF TYPE("m.oRef") = "O"
 
 *	m.cFont = Getfont(m.oRef.FontName,m.oRef.FontSize,Iif(oRef.FontBold,"B",""),Iif(oRef.FontItalic,1,0))

@@ -412,47 +412,23 @@ Case mabm = 2			&&& MODIFICACION
 
 	Endif
 
-	Set Step On
+*	Set Step On   && 16/11/2026: quitado, frenaba en el IDE.
 
 *   Marcelo Torres, 01/09/2026
 *   Me aseguro que tenga registro en TabProtQuir.
+*   Modificado 16/11/2026 (Marcelo Torres / Claude):
+*   - La admision se actualiza solo si viene informada. Antes se grababa vacia
+*     (el formulario mandaba la de internacion, vacia en ambulatorios) y borraba la de Admision.
+*   - El alta del registro basico paso al final de la rutina, despues de vincular
+*     el protocolo de Admision.
 *   -------------------------------------
-	mret = SQLExec(mcon1,"select * from tabprotquir " +;
-		"where Quirofano = ?mid","mwkProtQuir_2")
-
-	If mret < 0
-		Messagebox("EN CONSULTA TABPROTQUIR",16,"ERROR")
-		Do log_errores With Error(), Message(), Message(1), Program(), Lineno()
-		Return .F.
-	Endif
-
-	Go Top In mwkProtQuir_2
-
-	If mwkProtQuir_2.quirofano = 0
-
-*          inserto registro "basico" en tabprotquir
-		mret = SQLExec(mcon1,"insert into TabProtQuir set " +;
-			"Codadmision= ?madmision," +;
-			"Quirofano= ?mid")
-
-		If mret < 0
-			Messagebox("EN INSERT TABPROTQUIR",16,"ERROR")
-			Do log_errores With Error(), Message(), Message(1), Program(), Lineno()
-		Endif
-
-	Else
-
-		mret = SQLExec(mcon1,"update TabProtQuir set " +;
-			"Codadmision= ?madmision " +;
-			"where Quirofano= ?mid")
-
+	If !Empty(madmision)
+		mret = SQLExec(mcon1,"update TabProtQuir set Codadmision = ?madmision where Quirofano = ?mid")
 		If mret < 0
 			Messagebox("EN UPDATE TABPROTQUIR",16,"ERROR")
 			Do log_errores With Error(), Message(), Message(1), Program(), Lineno()
 		Endif
 	Endif
-
-	Use In Select("mwkProtQuir_2")
 *   ---------------------------------------
 
 Case mabm = 3		&& da de baja lo desplaza 20 años hacia atras
@@ -1372,6 +1348,29 @@ If mabm < 9
 		Endif
 	Endif
 *!*	--------------------------------------------------------------------
+
+*   Marcelo Torres / Claude, 16/11/2026
+*   Si despues de vincular el protocolo de Admision el parte sigue sin registro en
+*   TabProtQuir, se crea uno basico (antes se creaba al principio de la modificacion y
+*   eso impedia tomar el protocolo de Admision). No se crea con la admision vacia.
+*   -------------------------------------
+	If Inlist(mabm, 2, 6) And mid > 0 And !Empty(madmision)   && 17/11/2026: tambien en el modo 6
+		mret = SQLExec(mcon1,"select id from tabprotquir where Quirofano = ?mid","mwkProtQuir_2")
+		If mret < 0
+			Messagebox("EN CONSULTA TABPROTQUIR",16,"ERROR")
+			Do log_errores With Error(), Message(), Message(1), Program(), Lineno()
+		Else
+			If Reccount("mwkProtQuir_2") = 0
+				mret = SQLExec(mcon1,"insert into TabProtQuir set Codadmision = ?madmision, Quirofano = ?mid")
+				If mret < 0
+					Messagebox("EN INSERT TABPROTQUIR",16,"ERROR")
+					Do log_errores With Error(), Message(), Message(1), Program(), Lineno()
+				Endif
+			Endif
+		Endif
+		Use In Select("mwkProtQuir_2")
+	Endif
+*   -------------------------------------
 
 *!* Grabación User.TabQuirofanoLog
 *!*	No se guardan
