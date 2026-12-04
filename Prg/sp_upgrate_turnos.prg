@@ -120,7 +120,7 @@ If mokgrabo =0
 	Else
 *********desde aca
 		If mcodserv  = 1130 And mwkveoturno.fechatur >= Ctod("25/11/2019")
-			If !Inlist(mwkveoturno.tipoturno,1,2,3,4,6)  && es sobreoferta, sobreturno, etc
+			If !Inlist(mwkveoturno.tipoturno,1,2,3,4,6)    && es sobreoferta, sobreturno, etc
 				mret = SQLExec(mcon1, 'select * from medpresta where codmed = ?mcodmed1 and ' + ;
 					'codprest = ?mcodprest and diasem = ?mdiasem1 and ' + ;
 					'generaagen = 1', 'mwkchequeo')
@@ -228,10 +228,41 @@ If mokgrabo =0
 						Endif
 					Enddo
 				Endif
+			Else
+				If Inlist(mwkveoturno.tipoturno,1,2,4,6,22,13) Or (mcodserv  = 1130 )&& es sobreoferta, sobreturno, etc no toma varios!!!!  saco esto And mwkveoturno.fechatur < Ctod("25/11/2019")
+					lerrgrab = .F.
+					mret = SQLExec(mcon1, "insert into turnosaudit (afiliado, turnoid, fechatomado, usuario, observa, codigo &mcicpoamb) "+;
+						"values (  ?mnrohc, ?midturno, ?mhtomado, ?mcodigovax, ?mxobserva , 99 &mvicpoamb) ")
+					lerrgrab = (lerrgrab Or mret<1)
+					mret = SQLExec(mcon1,"update turnos set afiliado = ?mnrohc, usuario = ?midusunew , " + ;
+						"fechatomado = ?mhtomado, codprest = ?mcodprest,UsuarioSector = ?mususec,  " + ;
+						"codmedsoli = ?mcodsoli, solicigia = ?msolicigia, codreserva = ?mcreserva, " + ;
+						"codent = ?mcodent, codserv = ?mcodserv, codesp = ?mcodespe, tipotomado = ?mtipo, Tomado = ?mDerivacionPapel " + ;
+						"where id = ?midturno and afiliado = 0")
+					lerrgrab = (lerrgrab Or mret<1)
+
+					mret = SQLExec(mcon1, "select id from turnosaudit where &mccpoamb afiliado = ?mnrohc and turnoid = ?midturno "+;
+						" and fechatomado = ?mhtomado and codigo = 99","mwkctraud")
+					lerrgrab = (lerrgrab Or mret<1)
+
+					midaudit = mwkctraud.Id
+					mret = SQLExec(mcon1,"select id from turnos where &mccpoamb afiliado = ?mnrohc and id = ?midturno ","mwkctraud")
+					lerrgrab = (lerrgrab Or mret<1)
+
+					mcontrol = Iif(Reccount("mwkctraud")>0,10,0)
+					mret = SQLExec(mcon1,"update turnosaudit set codigo = ?mcontrol " + ;
+						"where id = ?midaudit ")
+					lerrgrab = (lerrgrab Or mret<1)
+					If lerrgrab
+						Messagebox("ERROR EN LA ACTUALIZACION DEL ARCHIVO DE TURNOS, AVISAR A SISTEMAS",16, "Validacion")
+						Do sp_desconexion With "error"
+						Cancel
+					Endif
+				Endif
 			Endif
 		Else
 ***********hasta aca
-			If Inlist(mwkveoturno.tipoturno,1,2,4,6,22,13) Or (mcodserv  = 1130 And mwkveoturno.fechatur < Ctod("25/11/2019"))&& es sobreoferta, sobreturno, etc no toma varios!!!!
+			If Inlist(mwkveoturno.tipoturno,1,2,4,6,22,13) Or (mcodserv  = 1130 )&& es sobreoferta, sobreturno, etc no toma varios!!!!  saco esto And mwkveoturno.fechatur < Ctod("25/11/2019")
 				lerrgrab = .F.
 				mret = SQLExec(mcon1, "insert into turnosaudit (afiliado, turnoid, fechatomado, usuario, observa, codigo &mcicpoamb) "+;
 					"values (  ?mnrohc, ?midturno, ?mhtomado, ?mcodigovax, ?mxobserva , 99 &mvicpoamb) ")

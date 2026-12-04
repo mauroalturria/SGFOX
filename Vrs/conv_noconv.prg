@@ -1,3 +1,6 @@
+SELECT * FROM   prestavig ;
+UNION ALL SELECT * FROM guardiaprestac INTO CURSOR prestatot
+
 SELECT * FROM prestalabo UNION ALL SELECT * FROM prestavigen ;
 UNION ALL SELECT * FROM guardiaprestac INTO CURSOR prestavig
 

@@ -244,7 +244,7 @@ do case
 		lcSql = 'SELECT	HoraLLegada, ApellidoNombre, Observacion, '+;
 			'  HoraAtencion, Horafinalizacion, '+;
 			' paciente,operadora, OperadoraA, '+;
-			' puestoatencion, Atendido, '+;
+			' puestoatencion, Atendido,ObservaA, '+;
 			' IdSocio,PrioridadAt,codentidad  '+;
 			' FROM	SOCIO ' + tcWhere +;
 			' ORDER	BY SOCIO.HoraLLegada '

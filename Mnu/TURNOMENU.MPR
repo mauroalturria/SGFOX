@@ -1,6 +1,6 @@
 *       *********************************************************
 *       *                                                         
-*       * 15/10/2026           TURNOMENU.MPR            12:25:35  
+*       * 03/12/2026           TURNOMENU.MPR            15:52:34  
 *       *                                                         
 *       *********************************************************
 *       *                                                         
@@ -26,45 +26,45 @@
 SET SYSMENU TO
 SET SYSMENU AUTOMATIC
 
-DEFINE PAD _7l20qmt4d OF _MSYSMENU PROMPT "Salir" COLOR SCHEME 3 ;
+DEFINE PAD _7mf0y014u OF _MSYSMENU PROMPT "Salir" COLOR SCHEME 3 ;
 	KEY ALT+S, "ALT+S"
-DEFINE PAD _7l20qmt4e OF _MSYSMENU PROMPT "Configuracion" COLOR SCHEME 3 ;
+DEFINE PAD _7mf0y014v OF _MSYSMENU PROMPT "Configuracion" COLOR SCHEME 3 ;
 	KEY ALT+C, "ALT+C"
-DEFINE PAD _7l20qmt4f OF _MSYSMENU PROMPT "Tablas Varias" COLOR SCHEME 3 ;
+DEFINE PAD _7mf0y014w OF _MSYSMENU PROMPT "Tablas Varias" COLOR SCHEME 3 ;
 	KEY ALT+V, "ALT+V"
-DEFINE PAD _7l20qmt4g OF _MSYSMENU PROMPT "Profesionales" COLOR SCHEME 3 ;
+DEFINE PAD _7mf0y014x OF _MSYSMENU PROMPT "Profesionales" COLOR SCHEME 3 ;
 	KEY ALT+P, "ALT+P"
-DEFINE PAD _7l20qmt4h OF _MSYSMENU PROMPT "Manejo de Agenda" COLOR SCHEME 3 ;
+DEFINE PAD _7mf0y014y OF _MSYSMENU PROMPT "Manejo de Agenda" COLOR SCHEME 3 ;
 	KEY ALT+A, "ALT+A"
-DEFINE PAD _7l20qmt4i OF _MSYSMENU PROMPT "Estadisticas" COLOR SCHEME 3 ;
+DEFINE PAD _7mf0y014z OF _MSYSMENU PROMPT "Estadisticas" COLOR SCHEME 3 ;
 	KEY ALT+E, "ALT+E"
-DEFINE PAD _7l20qmt4j OF _MSYSMENU PROMPT "Turnos" COLOR SCHEME 3 ;
+DEFINE PAD _7mf0y0150 OF _MSYSMENU PROMPT "Turnos" COLOR SCHEME 3 ;
 	KEY ALT+T, "ALT+T"
-DEFINE PAD _7l20qmt4k OF _MSYSMENU PROMPT "Facturacion" COLOR SCHEME 3 ;
+DEFINE PAD _7mf0y0151 OF _MSYSMENU PROMPT "Facturacion" COLOR SCHEME 3 ;
 	KEY ALT+F, ""
-DEFINE PAD _7l20qmt4l OF _MSYSMENU PROMPT "HDO" COLOR SCHEME 3 ;
+DEFINE PAD _7mf0y0152 OF _MSYSMENU PROMPT "HDO" COLOR SCHEME 3 ;
 	KEY ALT+H, "ALT+H"
-DEFINE PAD _7l20qmt4m OF _MSYSMENU PROMPT "Documentación" COLOR SCHEME 3 ;
+DEFINE PAD _7mf0y0153 OF _MSYSMENU PROMPT "Documentación" COLOR SCHEME 3 ;
 	KEY ALT+D, ""
-DEFINE PAD _7l20qmt4n OF _MSYSMENU PROMPT "Usuarios" COLOR SCHEME 3 ;
+DEFINE PAD _7mf0y0154 OF _MSYSMENU PROMPT "Usuarios" COLOR SCHEME 3 ;
 	KEY ALT+U, ""
-ON PAD _7l20qmt4d OF _MSYSMENU ACTIVATE POPUP salir
-ON PAD _7l20qmt4e OF _MSYSMENU ACTIVATE POPUP configurac
-ON PAD _7l20qmt4f OF _MSYSMENU ACTIVATE POPUP tablasvari
-ON PAD _7l20qmt4g OF _MSYSMENU ACTIVATE POPUP profesiona
-ON PAD _7l20qmt4h OF _MSYSMENU ACTIVATE POPUP manejodeag
-ON PAD _7l20qmt4i OF _MSYSMENU ACTIVATE POPUP estadistic
-ON PAD _7l20qmt4j OF _MSYSMENU ACTIVATE POPUP turnos
-ON PAD _7l20qmt4k OF _MSYSMENU ACTIVATE POPUP facturacio
-ON PAD _7l20qmt4l OF _MSYSMENU ACTIVATE POPUP hdo
-ON PAD _7l20qmt4m OF _MSYSMENU ACTIVATE POPUP documentac
-ON PAD _7l20qmt4n OF _MSYSMENU ACTIVATE POPUP usuarios
+ON PAD _7mf0y014u OF _MSYSMENU ACTIVATE POPUP salir
+ON PAD _7mf0y014v OF _MSYSMENU ACTIVATE POPUP configurac
+ON PAD _7mf0y014w OF _MSYSMENU ACTIVATE POPUP tablasvari
+ON PAD _7mf0y014x OF _MSYSMENU ACTIVATE POPUP profesiona
+ON PAD _7mf0y014y OF _MSYSMENU ACTIVATE POPUP manejodeag
+ON PAD _7mf0y014z OF _MSYSMENU ACTIVATE POPUP estadistic
+ON PAD _7mf0y0150 OF _MSYSMENU ACTIVATE POPUP turnos
+ON PAD _7mf0y0151 OF _MSYSMENU ACTIVATE POPUP facturacio
+ON PAD _7mf0y0152 OF _MSYSMENU ACTIVATE POPUP hdo
+ON PAD _7mf0y0153 OF _MSYSMENU ACTIVATE POPUP documentac
+ON PAD _7mf0y0154 OF _MSYSMENU ACTIVATE POPUP usuarios
 
 DEFINE POPUP salir MARGIN RELATIVE SHADOW COLOR SCHEME 4
 DEFINE BAR 1 OF salir PROMPT "Salir del Sistema"
 DEFINE BAR 2 OF salir PROMPT "Acerca de..."
 ON SELECTION BAR 1 OF salir ;
-	DO _7l20qmt4o ;
+	DO _7mf0y0155 ;
 	IN LOCFILE("MNU\TURNOMENU" ,"MPX;MPR|FXP;PRG" ,"WHERE is TURNOMENU?")
 ON SELECTION BAR 2 OF salir do form frmacercade
 
@@ -296,50 +296,52 @@ DEFINE BAR 13 OF estadistic PROMPT "Movimientos por Sector - Usuario" ;
 	SKIP FOR type('mfrmturno77') = 'U'
 DEFINE BAR 14 OF estadistic PROMPT "Consumos Medicos Solicitantes" ;
 	SKIP FOR type('mfrmturno57') = 'U'
-DEFINE BAR 15 OF estadistic PROMPT "\-"
-DEFINE BAR 16 OF estadistic PROMPT "Llamadas Call Center" ;
+DEFINE BAR 15 OF estadistic PROMPT "Reporte Medicos derivantes" ;
+	SKIP FOR mxcentromedico<>3
+DEFINE BAR 16 OF estadistic PROMPT "\-"
+DEFINE BAR 17 OF estadistic PROMPT "Llamadas Call Center" ;
 	SKIP FOR type('mfrmturno70') = 'U'
-DEFINE BAR 17 OF estadistic PROMPT "Demanda Insatisfecha" ;
+DEFINE BAR 18 OF estadistic PROMPT "Demanda Insatisfecha" ;
 	SKIP FOR type('mfrmturno94') = 'U'
-DEFINE BAR 18 OF estadistic PROMPT "Demoras de Turnos" ;
+DEFINE BAR 19 OF estadistic PROMPT "Demoras de Turnos" ;
 	SKIP FOR type('mfrmturno42') = 'U'
-DEFINE BAR 19 OF estadistic PROMPT "Control Entidad Prestación" ;
+DEFINE BAR 20 OF estadistic PROMPT "Control Entidad Prestación" ;
 	SKIP FOR type('mfrmturno109') = 'U'
-DEFINE BAR 20 OF estadistic PROMPT "Control de Turnos por Edad" ;
+DEFINE BAR 21 OF estadistic PROMPT "Control de Turnos por Edad" ;
 	SKIP FOR type('mfrmturno96') = 'U'
-DEFINE BAR 21 OF estadistic PROMPT "Control de Turnos dobles" ;
+DEFINE BAR 22 OF estadistic PROMPT "Control de Turnos dobles" ;
 	SKIP FOR type('mfrmturno96') = 'U'
-DEFINE BAR 22 OF estadistic PROMPT "Control de Labo dobles" ;
+DEFINE BAR 23 OF estadistic PROMPT "Control de Labo dobles" ;
 	SKIP FOR type('mfrmturno96') = 'U'
-DEFINE BAR 23 OF estadistic PROMPT "Informe de Turnos Libres" ;
+DEFINE BAR 24 OF estadistic PROMPT "Informe de Turnos Libres" ;
 	SKIP FOR type('mfrmturno20') = 'U'
-DEFINE BAR 24 OF estadistic PROMPT "\-"
-DEFINE BAR 25 OF estadistic PROMPT "Ausentes por Especialidad" ;
+DEFINE BAR 25 OF estadistic PROMPT "\-"
+DEFINE BAR 26 OF estadistic PROMPT "Ausentes por Especialidad" ;
 	SKIP FOR type('mfrmturno53') = 'U'
-DEFINE BAR 26 OF estadistic PROMPT "Ausentes Vacunatorio" ;
+DEFINE BAR 27 OF estadistic PROMPT "Ausentes Vacunatorio" ;
 	SKIP FOR type('mfrmturno71') = 'U'
-DEFINE BAR 27 OF estadistic PROMPT "Ausentes Foniatría y Kinesiología" ;
+DEFINE BAR 28 OF estadistic PROMPT "Ausentes Foniatría y Kinesiología" ;
 	SKIP FOR type('mfrmturno71') = 'U'
-DEFINE BAR 28 OF estadistic PROMPT "Control de Finalizacion de sesiones" ;
+DEFINE BAR 29 OF estadistic PROMPT "Control de Finalizacion de sesiones" ;
 	SKIP FOR type('mfrmturno105') = 'U'
-DEFINE BAR 29 OF estadistic PROMPT "\-"
-DEFINE BAR 30 OF estadistic PROMPT "H.Clinicas Unificadas" ;
+DEFINE BAR 30 OF estadistic PROMPT "\-"
+DEFINE BAR 31 OF estadistic PROMPT "H.Clinicas Unificadas" ;
 	SKIP FOR type('mfrmturno88') = 'U'
-DEFINE BAR 31 OF estadistic PROMPT "Informe H.C.Unif y Pasajes Consumos" ;
+DEFINE BAR 32 OF estadistic PROMPT "Informe H.C.Unif y Pasajes Consumos" ;
 	SKIP FOR type('mfrmturno89') = 'U'
-DEFINE BAR 32 OF estadistic PROMPT "\-"
-DEFINE BAR 33 OF estadistic PROMPT "Control de Informes" ;
+DEFINE BAR 33 OF estadistic PROMPT "\-"
+DEFINE BAR 34 OF estadistic PROMPT "Control de Informes" ;
 	SKIP FOR type('mfrminfo12') = 'U'
-DEFINE BAR 34 OF estadistic PROMPT "Protocolos Quirúrgicos" ;
+DEFINE BAR 35 OF estadistic PROMPT "Protocolos Quirúrgicos" ;
 	SKIP FOR type('mfrmambula11') = 'U' 
 ON SELECTION BAR 1 OF estadistic do form frmturno23
 ON SELECTION BAR 2 OF estadistic do form frmturno26
 ON SELECTION BAR 3 OF estadistic do form frmturno69
 ON SELECTION BAR 4 OF estadistic ;
-	DO _7l20qmt4p ;
+	DO _7mf0y0156 ;
 	IN LOCFILE("MNU\TURNOMENU" ,"MPX;MPR|FXP;PRG" ,"WHERE is TURNOMENU?")
 ON SELECTION BAR 5 OF estadistic ;
-	DO _7l20qmt4q ;
+	DO _7mf0y0157 ;
 	IN LOCFILE("MNU\TURNOMENU" ,"MPX;MPR|FXP;PRG" ,"WHERE is TURNOMENU?")
 ON SELECTION BAR 6 OF estadistic do form frmturno32
 ON SELECTION BAR 7 OF estadistic do form frmturno36
@@ -350,22 +352,23 @@ ON SELECTION BAR 11 OF estadistic do form frmturno21
 ON SELECTION BAR 12 OF estadistic do form frmturno54
 ON SELECTION BAR 13 OF estadistic do form frmturno77
 ON SELECTION BAR 14 OF estadistic do form frmturno57
-ON SELECTION BAR 16 OF estadistic do form frmturno70
-ON SELECTION BAR 17 OF estadistic do form frmturno94
-ON SELECTION BAR 18 OF estadistic do form frmturno42
-ON SELECTION BAR 19 OF estadistic do form frmturno109
-ON SELECTION BAR 20 OF estadistic do form frmturno96
-ON SELECTION BAR 21 OF estadistic do form frmturno117
-ON SELECTION BAR 22 OF estadistic do form frmturno117 with "'LABO'"
-ON SELECTION BAR 23 OF estadistic do form frmturno20
-ON SELECTION BAR 25 OF estadistic do form frmturno53
-ON SELECTION BAR 26 OF estadistic do form frmturno71 with "VACU"
-ON SELECTION BAR 27 OF estadistic do form frmturno71
-ON SELECTION BAR 28 OF estadistic do form frmturno105
-ON SELECTION BAR 30 OF estadistic do form frmturno88
-ON SELECTION BAR 31 OF estadistic do form frmturno89
-ON SELECTION BAR 33 OF estadistic do form frminfo12
-ON SELECTION BAR 34 OF estadistic do form frmambula11
+ON SELECTION BAR 15 OF estadistic do form frmturno67
+ON SELECTION BAR 17 OF estadistic do form frmturno70
+ON SELECTION BAR 18 OF estadistic do form frmturno94
+ON SELECTION BAR 19 OF estadistic do form frmturno42
+ON SELECTION BAR 20 OF estadistic do form frmturno109
+ON SELECTION BAR 21 OF estadistic do form frmturno96
+ON SELECTION BAR 22 OF estadistic do form frmturno117
+ON SELECTION BAR 23 OF estadistic do form frmturno117 with "'LABO'"
+ON SELECTION BAR 24 OF estadistic do form frmturno20
+ON SELECTION BAR 26 OF estadistic do form frmturno53
+ON SELECTION BAR 27 OF estadistic do form frmturno71 with "VACU"
+ON SELECTION BAR 28 OF estadistic do form frmturno71
+ON SELECTION BAR 29 OF estadistic do form frmturno105
+ON SELECTION BAR 31 OF estadistic do form frmturno88
+ON SELECTION BAR 32 OF estadistic do form frmturno89
+ON SELECTION BAR 34 OF estadistic do form frminfo12
+ON SELECTION BAR 35 OF estadistic do form frmambula11
 
 DEFINE POPUP turnos MARGIN RELATIVE SHADOW COLOR SCHEME 4
 DEFINE BAR 1 OF turnos PROMPT "Dar \<Turnos" ;
@@ -434,14 +437,14 @@ DEFINE BAR 2 OF usuarios PROMPT "\<Usuario"
 DEFINE BAR 3 OF usuarios PROMPT "Mesa de Ayuda"
 ON SELECTION BAR 1 OF usuarios do form frmpass_amb
 ON SELECTION BAR 2 OF usuarios ;
-	DO _7l20qmt4r ;
+	DO _7mf0y0158 ;
 	IN LOCFILE("MNU\TURNOMENU" ,"MPX;MPR|FXP;PRG" ,"WHERE is TURNOMENU?")
 ON SELECTION BAR 3 OF usuarios Do form  frmreclamos03
 
 
 *       *********************************************************
 *       *                                                         
-*       * _7L20QMT4O  ON SELECTION BAR 1 OF POPUP salir           
+*       * _7MF0Y0155  ON SELECTION BAR 1 OF POPUP salir           
 *       *                                                         
 *       * Procedure Origin:                                       
 *       *                                                         
@@ -452,14 +455,14 @@ ON SELECTION BAR 3 OF usuarios Do form  frmreclamos03
 *       *                                                         
 *       *********************************************************
 *
-PROCEDURE _7l20qmt4o
+PROCEDURE _7mf0y0155
 do sp_logoff
 quit
 
 
 *       *********************************************************
 *       *                                                         
-*       * _7L20QMT4P  ON SELECTION BAR 4 OF POPUP estadistic      
+*       * _7MF0Y0156  ON SELECTION BAR 4 OF POPUP estadistic      
 *       *                                                         
 *       * Procedure Origin:                                       
 *       *                                                         
@@ -470,7 +473,7 @@ quit
 *       *                                                         
 *       *********************************************************
 *
-PROCEDURE _7l20qmt4p
+PROCEDURE _7mf0y0156
 lcdirlocal  = "C:\qepd1a1\Exe\listarendi.EXE"
 mcrun = lcdirlocal + "  " + TRANSFORM(mxcentromedico)+","+TRANSFORM(mxambito)+",1"
 Run /N &mcrun
@@ -480,7 +483,7 @@ Run /N &mcrun
 
 *       *********************************************************
 *       *                                                         
-*       * _7L20QMT4Q  ON SELECTION BAR 5 OF POPUP estadistic      
+*       * _7MF0Y0157  ON SELECTION BAR 5 OF POPUP estadistic      
 *       *                                                         
 *       * Procedure Origin:                                       
 *       *                                                         
@@ -491,7 +494,7 @@ Run /N &mcrun
 *       *                                                         
 *       *********************************************************
 *
-PROCEDURE _7l20qmt4q
+PROCEDURE _7mf0y0157
 lcdirlocal  = "C:\qepd1a1\Exe\listarendi.EXE"
 mcrun = lcdirlocal + "  " + TRANSFORM(mxcentromedico)+","+TRANSFORM(mxambito)+",2"
 Run /N &mcrun
@@ -501,18 +504,18 @@ Run /N &mcrun
 
 *       *********************************************************
 *       *                                                         
-*       * _7L20QMT4R  ON SELECTION BAR 2 OF POPUP usuarios        
+*       * _7MF0Y0158  ON SELECTION BAR 2 OF POPUP usuarios        
 *       *                                                         
 *       * Procedure Origin:                                       
 *       *                                                         
-*       * From Menu:  TURNOMENU.MPR,            Record:  172      
+*       * From Menu:  TURNOMENU.MPR,            Record:  173      
 *       * Called By:  ON SELECTION BAR 2 OF POPUP usuarios        
 *       * Prompt:     Usuario                                     
 *       * Snippet:    4                                           
 *       *                                                         
 *       *********************************************************
 *
-PROCEDURE _7l20qmt4r
+PROCEDURE _7mf0y0158
 messagebox ("Usuario Logueado: "+ mwkusuario.idusuario + chr(13)+;
 	"Usuario Codigo: "+ transf(mwkusuario.codigovax )+ chr(13)+ ;
 		"Centro Medico: "+ TRANSFORM(mxcentromedico)+"-"+TRANSFORM(mxambito)+ chr(13)+ ;

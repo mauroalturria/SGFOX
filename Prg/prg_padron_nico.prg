@@ -175,21 +175,28 @@ Define Class padron_importador As Custom
 		**** Tarea : 1=alta,2=con cambios, 3=sin cambios, 4=baja al finalizar (948)
 		Create Cursor dbcontrol (lID i, fecingreso D, Tarea N(1), documento C(30))
 
+* SET STEP ON
+
 		This.AplicarBajas()
 
 		Select padron
 
 		Do While !Eof("padron") And !This.lAbortado
 
+* SET STEP ON
+
 			Select padron
 			toForm.txtnproc.Value = Recno("padron")
 
-WAIT WINDOW "Procesando registro " + TRANSFORM(Recno("padron"))+". Aguarde ..." NOWAIT 
+            WAIT WINDOW "Procesando registro " + TRANSFORM(Recno("padron"))+". Aguarde ..." NOWAIT 
 
 			This.InicializarFila()
 			This.MapearAfiliado()
 			This.dFecIngreso = This.FechaIngresoAlta()
 			This.MapearDomicilio()
+			
+* SET STEP ON
+			
 			This.ProcesarAfiliado()
 
 			Select padron
@@ -198,7 +205,9 @@ WAIT WINDOW "Procesando registro " + TRANSFORM(Recno("padron"))+". Aguarde ..." 
 
 		* Error grave durante el proceso: no se aplican las bajas finales.
 		If !This.lAbortado
-			This.AplicarBajasFinales()
+		    IF MESSAGEBOX("A continuación se pasivan los registros no procesados. Confirma?",4+32,"Pasivar") = 6
+			   This.AplicarBajasFinales()
+			ENDIF 
 		Endif
 
 		This.Finalizar()
@@ -1420,13 +1429,13 @@ Define Class padron_948 As padron_importador
 				lcTipoDoc = "4"
 			Endcase
 
-			* Nombre: el TXT trae "APELLIDO, NOMBRE"; en la base esta sin coma. Se quita para no generar cambios falsos.
+			* Nombre: el TXT trae "APELLIDO, NOMBRE" y se graba tal cual, con la coma (ApeyNom = APELLIDO, NOMBRE). 27/11/2026
 			Insert Into padron (CUIL, APELLIDO, DOCUMENTO, TIPODOC, NROAFIL, PARENTESCO, LOCALIDAD, SECCIONAL, CP, ;
 				C_IDEPAC, C_FECNAC, SEXO, EDAD, OBRASOC, AF, TIPO_AFI, LINEA) ;
-				Values (Chrtran(lcCuil, "-", ""), Alltrim(Strtran(Strtran(Substr(lcLinea, 18, 25), ",", " "), "  ", " ")), Padl(lcDoc, 8, "0"), lcTipoDoc, ;
+				Values (Chrtran(lcCuil, "-", ""), Alltrim(Substr(lcLinea, 18, 25)), Padl(lcDoc, 8, "0"), lcTipoDoc, ;
 				Padl(lcDoc, 8, "0"), Padl(lcPar, 2, "0"), Upper(Alltrim(Substr(lcLinea, 114, 28))), ;
 				Alltrim(Substr(lcLinea, 93, 20)), Alltrim(Substr(lcLinea, 142, 7)), "6" + Left(Chrtran(lcCuil, "-", ""), 10), ;
-				ldNac, (lcSexo == "MASC"), Val(Substr(lcLinea, 43, 3)), lcObraSoc, lcAf, Upper(Alltrim(Substr(lcLinea, 150, 26))), lnLinea)
+				ldNac, (lcSexo == "MASC"), Val(Substr(lcLinea, 43, 3)), lcObraSoc, lcAf, Alltrim(Substr(lcLinea, 150, 26)), lnLinea)
 		Enddo
 
 		=Fclose(lnHandle)

@@ -64,9 +64,9 @@ Lparameters tcTarea
 
 Local loEleg, loRes, lcTarea
 
-lcTarea = Iif(Vartype(tcTarea) = "C" And !Empty(tcTarea), tcTarea, ELEG_TAREA_AUD)
+lcTarea = Iif(Vartype(tcTarea) = "C" And !Empty(tcTarea), tcTarea, "ELEG_TAREA_AUD")
 
-Set Step On
+ 
 
 loEleg = Newobject("sp_consulta_elegibilidad", "sp_consulta_elegibilidad.prg")
 
@@ -151,7 +151,7 @@ Define Class sp_consulta_elegibilidad As Custom
 		Messagebox(loRes.cMensaje, 16, ELEG_TITULO)
 		Do Log_errores With loErr.ErrorNo, loErr.Message, "Error de conexion. " + ELEG_TITULO, Program(), loErr.Lineno
 		xmlHTTP = .Null.
-		Return loRes
+	
 	Endif
 
 	xmlHTTP = .Null.
@@ -258,18 +258,28 @@ Define Class sp_consulta_elegibilidad As Custom
 
 	Local oData
 	Local oIn
-
-SET STEP ON
-
+ 
 * obtenemos solo los datos
-	oData = toRes.odata
+	oData = toRes.oData
 
-	For Each oIn In oData.Array
+*!*		For Each oIn In oData.Array
 
-		MESSAGEBOX(oIn._descripcion)
+*!*			Messagebox(oIn._descripcion)
 
-	Next
-
+*!*		Next
+	Create Cursor mwkjson (cod_sector c(3),descripcion c(40),dias_desde N(4),dias_hasta N(4),aplica N(1))
+		lcResp = toRes.cRespuesta
+		Do While Len(Alltrim(lcResp))>20
+			lccod_sector = jsonc(lcResp,'cod_sector',0)
+			lcdescripcion = jsonc(lcResp,'descripcion',0)
+			lcdias_desde =  Val(jsonc(lcResp,'dias_desde',0))
+			lcdias_hasta =  Val(jsonc(lcResp,'dias_hasta',0))
+			lcaplica =  Val(jsonc(lcResp,'aplica',0))
+			Insert Into mwkjson  (cod_sector,descripcion,dias_desde,dias_hasta,aplica );
+			Values (lccod_sector,lcdescripcion,lcdias_desde,lcdias_hasta,lcaplica)
+			npositem = At('}',lcResp)+1
+			lcResp =Substr(lcResp ,npositem)
+		Enddo
 	Return .T.
 	Endproc
 
@@ -291,3 +301,22 @@ Define Class elegibilidad_resultado As Custom
 	cRespuesta = ""
 
 Enddefine
+Function jsonc(texto,clave,npos)
+lcjson = texto
+lcjsonclave = '"'+Alltrim(clave)+'":'
+lninicio = At(lcjsonclave,lcjson)
+lcstring = Substr(lcjson,lninicio,Len(lcjson)-lninicio)
+lextra = At(":",lcstring)
+lcstring = Substr(lcstring,lextra+1,Len(lcstring)-lextra)
+If Left(lcstring,1)='"'
+	lcstring = Alltrim(Strextract(lcstring,'"','"'))
+Else
+	lextra = At(",",lcstring)-1
+	If lextra<=0
+		lextra = Len(lcstring)
+	Endif
+	lcstring = Alltrim(Left(lcstring,lextra ))
+Endif
+lcstring = Strtran(lcstring,'"','')
+Return lcstring
+Endfunc
